@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVD & Windows 365 Policy Compatibility Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0078d4;
+            --primary-dark: #005a9e;
+            --danger: #d13438;
+            --warning: #ffb900;
+            --success: #107c10;
+            --bg-dark: #1a1a2e;
+            --bg-card: #16213e;
+            --bg-hover: #1f3460;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --border: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #0f0f23 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: rgba(22, 33, 62, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .badge-avd { border-color: var(--primary); }
+        .badge-w365 { border-color: var(--success); }
+
+        /* Search */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.2);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: var(--text-secondary);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Policy Cards */
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .policy-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .policy-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(0, 120, 212, 0.15);
+        }
+
+        .policy-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .policy-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .severity {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .severity-critical { background: rgba(209, 52, 56, 0.2); color: var(--danger); }
+        .severity-high { background: rgba(255, 185, 0, 0.2); color: var(--warning); }
+        .severity-medium { background: rgba(0, 120, 212, 0.2); color: var(--primary); }
+
+        .policy-path {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            word-break: break-all;
+        }
+
+        .policy-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .policy-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.25rem 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .tag-avd { border-left: 2px solid var(--primary); }
+        .tag-w365 { border-left: 2px solid var(--success); }
+        .tag-gpo { border-left: 2px solid var(--warning); }
+        .tag-intune { border-left: 2px solid #9333ea; }
+
+        /* Expandable Details */
+        .policy-details {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            display: none;
+        }
+
+        .policy-card.expanded .policy-details {
+            display: block;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 1rem;
+        }
+
+        .expand-btn:hover {
+            text-decoration: underline;
+        }
+
+        .detail-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .detail-item strong {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-item p {
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .policy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            main {
+                padding: 5rem 1rem 1rem;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+
+        /* Hidden class for filtering */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Policy Compatibility Checker
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#overview" class="active">Overview</a></li>
+                    <li><a href="#group-policy">Group Policy</a></li>
+                    <li><a href="#intune">Intune</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>AVD & Windows 365 Policy Compatibility</h1>
+            <p>A comprehensive guide to Group Policy and Intune settings that may cause issues with Azure Virtual Desktop and Windows 365 environments.</p>
+            <div class="badge-row">
+                <span class="badge badge-avd">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#0078d4"><path d="M3 3h18v18H3V3zm16 16V5H5v14h14z"/></svg>
+                    Azure Virtual Desktop
+                </span>
+                <span class="badge badge-w365">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#107c10"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+                    Windows 365
+                </span>
+            </div>
+        </section>
+
+        <section id="overview">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-policies">24</div>
+                    <div class="stat-label">Known Incompatible Policies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="critical-count">8</div>
+                    <div class="stat-label">Critical Issues</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="gpo-count">15</div>
+                    <div class="stat-label">Group Policy Settings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="intune-count">9</div>
+                    <div class="stat-label">Intune Configurations</div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    <input type="text" id="search" placeholder="Search policies...">
+                </div>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="avd">AVD Only</button>
+                <button class="filter-btn" data-filter="w365">Windows 365 Only</button>
+                <button class="filter-btn" data-filter="gpo">Group Policy</button>
+                <button class="filter-btn" data-filter="intune">Intune</button>
+                <button class="filter-btn" data-filter="critical">Critical</button>
+            </div>
+        </section>
+
+        <section id="group-policy">
+            <div class="section-header">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                </div>
+                <h2>Group Policy Incompatibilities</h2>
+            </div>
+
+            <div class="policy-grid" id="gpo-policies">
+                <!-- GPO Policy Cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <section id="intune">
+            <div class="section-header">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </div>
+                <h2>Intune Policy Incompatibilities</h2>
+            </div>
+
+            <div class="policy-grid" id="intune-policies">
+                <!-- Intune Policy Cards will be inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <section id="resources">
+            <div class="section-header">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+                </div>
+                <h2>Additional Resources</h2>
+            </div>
+
+            <div class="policy-grid">
+                <div class="policy-card">
+                    <h3>Microsoft Documentation</h3>
+                    <p class="policy-description">Official Microsoft documentation for AVD and Windows 365 policy requirements and best practices.</p>
+                    <div class="policy-tags">
+                        <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/" target="_blank" class="tag">AVD Docs</a>
+                        <a href="https://learn.microsoft.com/en-us/windows-365/" target="_blank" class="tag">Windows 365 Docs</a>
+                    </div>
+                </div>
+                <div class="policy-card">
+                    <h3>Troubleshooting Guides</h3>
+                    <p class="policy-description">Step-by-step guides for diagnosing and resolving common policy conflicts.</p>
+                    <div class="policy-tags">
+                        <a href="https://learn.microsoft.com/en-us/azure/virtual-desktop/troubleshoot-set-up-overview" target="_blank" class="tag">AVD Troubleshooting</a>
+                        <a href="https://learn.microsoft.com/en-us/windows-365/enterprise/troubleshoot-overview" target="_blank" class="tag">W365 Troubleshooting</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Last updated: January 2026 | <a href="https://github.com/anwill/VirtualDesktopPolicyCheck" target="_blank">View on GitHub</a></p>
+        <p>This is a community resource. Always verify with official Microsoft documentation.</p>
+    </footer>
+
+    <script>
+        // Policy Data
+        const policies = [
+            // Group Policy - Critical
+            {
+                id: 1,
+                name: "Disable Remote Desktop Services",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Connections\\Allow users to connect remotely by using Remote Desktop Services",
+                description: "Setting this to 'Disabled' will completely prevent RDP connections, breaking AVD and Windows 365 connectivity.",
+                severity: "critical",
+                affects: ["avd", "w365"],
+                impact: "Complete loss of remote desktop connectivity",
+                recommendation: "Ensure this policy is set to 'Enabled' or 'Not Configured'"
+            },
+            {
+                id: 2,
+                name: "Set time limit for disconnected sessions",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Session Time Limits\\Set time limit for disconnected sessions",
+                description: "Aggressive disconnection timeouts can cause users to lose work and create a poor experience.",
+                severity: "high",
+                affects: ["avd", "w365"],
+                impact: "Users may be disconnected unexpectedly, losing unsaved work",
+                recommendation: "Set to a reasonable value (e.g., 'Never' or several hours) based on business requirements"
+            },
+            {
+                id: 3,
+                name: "Network Level Authentication (NLA) Requirements",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Security\\Require user authentication for remote connections by using NLA",
+                description: "Incorrect NLA settings can prevent connections or cause authentication loops in hybrid Azure AD scenarios.",
+                severity: "critical",
+                affects: ["avd", "w365"],
+                impact: "Authentication failures preventing connection",
+                recommendation: "Review NLA settings in context of your identity setup (Azure AD, Hybrid, AD DS)"
+            },
+            {
+                id: 4,
+                name: "Restrict RDP Port",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Connections\\Select RDP transport protocols",
+                description: "Changing the default RDP port or transport can break AVD gateway connectivity.",
+                severity: "critical",
+                affects: ["avd"],
+                impact: "Connection failures through AVD gateway",
+                recommendation: "Do not modify RDP transport protocols for AVD session hosts"
+            },
+            {
+                id: 5,
+                name: "Disable Clipboard Redirection",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Device and Resource Redirection\\Do not allow Clipboard redirection",
+                description: "While not breaking connectivity, this significantly impacts user experience.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Users cannot copy/paste between local and remote sessions",
+                recommendation: "Consider security requirements vs. user productivity"
+            },
+            {
+                id: 6,
+                name: "Disable Drive Redirection",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Device and Resource Redirection\\Do not allow drive redirection",
+                description: "Prevents users from accessing local drives in remote session.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Users cannot access local files from remote session",
+                recommendation: "Balance security needs with user requirements"
+            },
+            {
+                id: 7,
+                name: "SSL/TLS Certificate Settings",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Security\\Server authentication certificate template",
+                description: "Incorrect certificate settings can cause connection trust failures.",
+                severity: "high",
+                affects: ["avd", "w365"],
+                impact: "Certificate validation failures",
+                recommendation: "Ensure proper certificate configuration or use default settings"
+            },
+            {
+                id: 8,
+                name: "Require Secure RPC Communication",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Remote Desktop Services\\Remote Desktop Session Host\\Security\\Require secure RPC communication",
+                description: "May cause compatibility issues with older clients or specific configurations.",
+                severity: "high",
+                affects: ["avd"],
+                impact: "Connection failures with certain client versions",
+                recommendation: "Test thoroughly before enabling in production"
+            },
+            {
+                id: 9,
+                name: "Windows Firewall - Block Inbound RDP",
+                type: "gpo",
+                path: "Computer Configuration\\Windows Settings\\Security Settings\\Windows Firewall with Advanced Security\\Inbound Rules",
+                description: "Blocking inbound RDP through firewall policy will prevent all connections.",
+                severity: "critical",
+                affects: ["avd", "w365"],
+                impact: "Complete connectivity failure",
+                recommendation: "Ensure RDP (TCP 3389) is allowed for session hosts"
+            },
+            {
+                id: 10,
+                name: "Disable Remote Desktop Services User Mode Port Redirector",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\System\\Device Installation\\Prevent installation of devices that match these device IDs",
+                description: "Blocking the RDP device can break redirection features.",
+                severity: "high",
+                affects: ["avd", "w365"],
+                impact: "Device redirection failures",
+                recommendation: "Do not block RDP-related device IDs"
+            },
+            {
+                id: 11,
+                name: "Proxy Configuration (User)",
+                type: "gpo",
+                path: "User Configuration\\Administrative Templates\\Windows Components\\Internet Explorer\\Proxy Settings",
+                description: "Proxy settings that don't allow AVD/W365 endpoints can break connectivity.",
+                severity: "critical",
+                affects: ["avd", "w365"],
+                impact: "Connection and registration failures",
+                recommendation: "Ensure AVD and Windows 365 endpoints bypass proxy or are allowed"
+            },
+            {
+                id: 12,
+                name: "Disable Windows Search Service",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\Search\\Disable Windows Search",
+                description: "Can cause performance issues and break search functionality in sessions.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Search functionality unavailable, potential performance issues",
+                recommendation: "Keep Windows Search enabled for best user experience"
+            },
+            {
+                id: 13,
+                name: "Aggressive Power Management",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\System\\Power Management\\Sleep Settings",
+                description: "Sleep/hibernate settings can cause session disconnections.",
+                severity: "high",
+                affects: ["avd", "w365"],
+                impact: "Unexpected session disconnections",
+                recommendation: "Disable sleep and hibernate on session hosts"
+            },
+            {
+                id: 14,
+                name: "BitLocker Without TPM",
+                type: "gpo",
+                path: "Computer Configuration\\Administrative Templates\\Windows Components\\BitLocker Drive Encryption\\Operating System Drives",
+                description: "BitLocker configurations requiring TPM can fail on virtual machines.",
+                severity: "high",
+                affects: ["avd"],
+                impact: "BitLocker enrollment failures",
+                recommendation: "Configure BitLocker to work without TPM or use vTPM if available"
+            },
+            {
+                id: 15,
+                name: "Disable Automatic Certificate Enrollment",
+                type: "gpo",
+                path: "Computer Configuration\\Windows Settings\\Security Settings\\Public Key Policies\\Certificate Services Client - Auto-Enrollment",
+                description: "May prevent proper certificate enrollment for authentication.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Certificate-based authentication failures",
+                recommendation: "Enable auto-enrollment if using certificate authentication"
+            },
+
+            // Intune Policies
+            {
+                id: 16,
+                name: "Device Compliance - Require Encryption",
+                type: "intune",
+                path: "Devices > Compliance policies > Device compliance > Require encryption of data storage on device",
+                description: "Strict encryption requirements without proper BitLocker configuration can fail compliance.",
+                severity: "high",
+                affects: ["avd", "w365"],
+                impact: "Devices marked non-compliant, blocking access",
+                recommendation: "Configure BitLocker properly before enabling this requirement"
+            },
+            {
+                id: 17,
+                name: "Windows Hello for Business - Require",
+                type: "intune",
+                path: "Devices > Windows > Windows enrollment > Windows Hello for Business",
+                description: "WHfB requirements may not work correctly with all AVD configurations.",
+                severity: "high",
+                affects: ["avd"],
+                impact: "Authentication issues, enrollment failures",
+                recommendation: "Test WHfB compatibility with your AVD deployment before enforcing"
+            },
+            {
+                id: 18,
+                name: "Endpoint Protection - Application Guard",
+                type: "intune",
+                path: "Endpoint security > Attack surface reduction > Application Guard",
+                description: "Application Guard has limited support in virtualized environments.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Feature may not function correctly",
+                recommendation: "Do not deploy Application Guard to AVD/W365 devices"
+            },
+            {
+                id: 19,
+                name: "Network Boundary Configuration",
+                type: "intune",
+                path: "Devices > Configuration profiles > Network boundary",
+                description: "Incorrect network boundaries can break cloud connectivity.",
+                severity: "high",
+                affects: ["avd", "w365"],
+                impact: "Resource access failures",
+                recommendation: "Include all necessary cloud endpoints in network boundaries"
+            },
+            {
+                id: 20,
+                name: "VPN Profile - Always On",
+                type: "intune",
+                path: "Devices > Configuration profiles > VPN",
+                description: "Always-on VPN can interfere with AVD/W365 direct connectivity.",
+                severity: "critical",
+                affects: ["avd", "w365"],
+                impact: "Connectivity issues, performance degradation",
+                recommendation: "Configure split tunneling to exclude AVD/W365 traffic"
+            },
+            {
+                id: 21,
+                name: "Microsoft Defender - Real-time Protection Exclusions",
+                type: "intune",
+                path: "Endpoint security > Antivirus > Microsoft Defender Antivirus",
+                description: "Missing FSLogix exclusions can cause profile corruption and performance issues.",
+                severity: "critical",
+                affects: ["avd"],
+                impact: "Profile corruption, slow logons, application crashes",
+                recommendation: "Add FSLogix exclusions: %ProgramFiles%\\FSLogix\\Apps\\*, %TEMP%\\*\\*.VHD, etc."
+            },
+            {
+                id: 22,
+                name: "Device Restrictions - Block Screen Capture",
+                type: "intune",
+                path: "Devices > Configuration profiles > Device restrictions > General > Screen capture",
+                description: "Blocking screen capture may interfere with support and training scenarios.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Cannot capture screenshots for support tickets",
+                recommendation: "Consider impact on support workflows before enabling"
+            },
+            {
+                id: 23,
+                name: "Conditional Access - Require Device Compliance",
+                type: "intune",
+                path: "Azure AD > Security > Conditional Access > Grant > Require device to be marked as compliant",
+                description: "Can block access if compliance policies aren't properly configured for cloud PCs.",
+                severity: "critical",
+                affects: ["avd", "w365"],
+                impact: "Users blocked from accessing resources",
+                recommendation: "Ensure compliance policies are tested and working before enforcing CA"
+            },
+            {
+                id: 24,
+                name: "Update Rings - Feature Update Deferral",
+                type: "intune",
+                path: "Devices > Windows > Windows 10 and later updates > Update rings",
+                description: "Long deferral periods may prevent important AVD/W365 updates.",
+                severity: "medium",
+                affects: ["avd", "w365"],
+                impact: "Missing important platform updates",
+                recommendation: "Balance update deferral with need for platform updates"
+            }
+        ];
+
+        // Render Policies
+        function renderPolicies() {
+            const gpoContainer = document.getElementById('gpo-policies');
+            const intuneContainer = document.getElementById('intune-policies');
+
+            gpoContainer.innerHTML = '';
+            intuneContainer.innerHTML = '';
+
+            policies.forEach(policy => {
+                const card = createPolicyCard(policy);
+                if (policy.type === 'gpo') {
+                    gpoContainer.appendChild(card);
+                } else {
+                    intuneContainer.appendChild(card);
+                }
+            });
+
+            updateStats();
+        }
+
+        function createPolicyCard(policy) {
+            const card = document.createElement('div');
+            card.className = 'policy-card';
+            card.dataset.type = policy.type;
+            card.dataset.severity = policy.severity;
+            card.dataset.affects = policy.affects.join(',');
+
+            const affectsTags = policy.affects.map(a => 
+                `<span class="tag tag-${a}">${a === 'avd' ? 'AVD' : 'W365'}</span>`
+            ).join('');
+
+            card.innerHTML = `
+                <div class="policy-card-header">
+                    <h3>${policy.name}</h3>
+                    <span class="severity severity-${policy.severity}">${policy.severity}</span>
+                </div>
+                <div class="policy-path">${policy.path}</div>
+                <p class="policy-description">${policy.description}</p>
+                <div class="policy-tags">
+                    <span class="tag tag-${policy.type}">${policy.type === 'gpo' ? 'Group Policy' : 'Intune'}</span>
+                    ${affectsTags}
+                </div>
+                <button class="expand-btn" onclick="toggleExpand(this)">
+                    Show details ▼
+                </button>
+                <div class="policy-details">
+                    <div class="detail-item">
+                        <strong>Impact</strong>
+                        <p>${policy.impact}</p>
+                    </div>
+                    <div class="detail-item">
+                        <strong>Recommendation</strong>
+                        <p>${policy.recommendation}</p>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function toggleExpand(btn) {
+            const card = btn.closest('.policy-card');
+            card.classList.toggle('expanded');
+            btn.textContent = card.classList.contains('expanded') ? 'Hide details ▲' : 'Show details ▼';
+        }
+
+        function updateStats() {
+            const visible = document.querySelectorAll('.policy-card:not(.hidden)');
+            document.getElementById('total-policies').textContent = policies.length;
+            document.getElementById('critical-count').textContent = policies.filter(p => p.severity === 'critical').length;
+            document.getElementById('gpo-count').textContent = policies.filter(p => p.type === 'gpo').length;
+            document.getElementById('intune-count').textContent = policies.filter(p => p.type === 'intune').length;
+        }
+
+        // Search functionality
+        document.getElementById('search').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.policy-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.classList.toggle('hidden', !text.includes(query));
+            });
+        });
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.policy-card').forEach(card => {
+                    let show = true;
+                    if (filter === 'avd') show = card.dataset.affects.includes('avd');
+                    else if (filter === 'w365') show = card.dataset.affects.includes('w365');
+                    else if (filter === 'gpo') show = card.dataset.type === 'gpo';
+                    else if (filter === 'intune') show = card.dataset.type === 'intune';
+                    else if (filter === 'critical') show = card.dataset.severity === 'critical';
+
+                    card.classList.toggle('hidden', !show);
+                });
+            });
+        });
+
+        // Navigation active state
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Initialize
+        renderPolicies();
+    </script>
+</body>
+</html>
