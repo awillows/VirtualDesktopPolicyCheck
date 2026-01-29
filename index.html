@@ -14,6 +14,14 @@
             --danger: #ef4444;
             --warning: #f59e0b;
             --success: #10b981;
+            --gpo-color: #f59e0b;
+            --intune-color: #8b5cf6;
+            --avd-color: #3b82f6;
+            --w365-color: #10b981;
+        }
+
+        /* Dark Theme (default) */
+        [data-theme="dark"] {
             --bg: #0f172a;
             --bg-card: #1e293b;
             --bg-hover: #334155;
@@ -21,10 +29,23 @@
             --text: #f8fafc;
             --text-muted: #94a3b8;
             --border: #334155;
-            --gpo-color: #f59e0b;
-            --intune-color: #8b5cf6;
-            --avd-color: #3b82f6;
-            --w365-color: #10b981;
+            --header-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --header-text: linear-gradient(135deg, #fff 0%, #818cf8 100%);
+            --code-bg: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-hover: #f1f5f9;
+            --bg-modal: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --header-bg: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --header-text: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+            --code-bg: #f1f5f9;
         }
 
         * {
@@ -39,31 +60,68 @@
             color: var(--text);
             min-height: 100vh;
             line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
         }
 
         /* Header */
         header {
-            background: linear-gradient(135deg, var(--bg) 0%, #1e1b4b 100%);
+            background: var(--header-bg);
             border-bottom: 1px solid var(--border);
             padding: 2rem;
             text-align: center;
+            position: relative;
         }
 
         header h1 {
             font-size: 2rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
+            background: var(--header-text);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         header p {
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.8);
             max-width: 600px;
             margin: 0 auto;
         }
+
+        [data-theme="light"] header p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+            font-size: 1.25rem;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .theme-toggle .icon-sun,
+        .theme-toggle .icon-moon {
+            width: 24px;
+            height: 24px;
+        }
+
+        [data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+        [data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
         /* Main Container */
         .container {
@@ -95,6 +153,7 @@
             border-radius: 10px;
             color: var(--text);
             font-size: 0.95rem;
+            transition: all 0.2s;
         }
 
         .search-box input:focus {
@@ -233,8 +292,6 @@
         .tag-intune { background: rgba(139, 92, 246, 0.15); color: var(--intune-color); }
         .tag-avd { background: rgba(59, 130, 246, 0.15); color: var(--avd-color); }
         .tag-w365 { background: rgba(16, 185, 129, 0.15); color: var(--w365-color); }
-        .tag-critical { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
-        .tag-high { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
 
         /* Modal Overlay */
         .modal-overlay {
@@ -264,7 +321,7 @@
             background: var(--bg-modal);
             border: 1px solid var(--border);
             border-radius: 16px;
-            max-width: 650px;
+            max-width: 700px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
@@ -308,6 +365,7 @@
 
         .modal-close:hover {
             background: var(--danger);
+            color: white;
         }
 
         .modal-body {
@@ -337,7 +395,7 @@
         }
 
         .modal-path {
-            background: var(--bg);
+            background: var(--code-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 1rem;
@@ -346,6 +404,10 @@
             color: var(--primary-light);
             word-break: break-all;
             line-height: 1.6;
+        }
+
+        [data-theme="light"] .modal-path {
+            color: var(--primary);
         }
 
         .modal-tags {
@@ -377,7 +439,7 @@
 
         .severity-badge.medium {
             background: rgba(99, 102, 241, 0.15);
-            color: var(--primary-light);
+            color: var(--primary);
         }
 
         .source-info {
@@ -385,7 +447,7 @@
             align-items: center;
             gap: 0.75rem;
             padding: 1rem;
-            background: var(--bg);
+            background: var(--code-bg);
             border-radius: 8px;
             border: 1px solid var(--border);
         }
@@ -424,6 +486,70 @@
             color: var(--success);
         }
 
+        /* Registry Section */
+        .registry-box {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .registry-header {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .registry-content {
+            padding: 1rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+        }
+
+        .registry-key {
+            color: var(--primary-light);
+            word-break: break-all;
+        }
+
+        [data-theme="light"] .registry-key {
+            color: var(--primary);
+        }
+
+        .registry-value {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .registry-value span {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .reg-name {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .reg-type {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--intune-color);
+        }
+
+        .reg-data {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
         /* Stats Bar */
         .stats-bar {
             display: flex;
@@ -441,7 +567,7 @@
         .stat-value {
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--primary-light);
+            color: var(--primary);
         }
 
         .stat-label {
@@ -460,26 +586,12 @@
         }
 
         footer a {
-            color: var(--primary-light);
+            color: var(--primary);
             text-decoration: none;
         }
 
         footer a:hover {
             text-decoration: underline;
-        }
-
-        /* Hidden */
-        .hidden {
-            display: none !important;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            header h1 { font-size: 1.5rem; }
-            .container { padding: 1rem; }
-            .policy-grid { grid-template-columns: 1fr; }
-            .controls { flex-direction: column; }
-            .search-box { width: 100%; }
         }
 
         /* Legend */
@@ -503,10 +615,29 @@
             height: 8px;
             border-radius: 50%;
         }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.5rem; }
+            .container { padding: 1rem; }
+            .policy-grid { grid-template-columns: 1fr; }
+            .controls { flex-direction: column; }
+            .search-box { width: 100%; }
+            .theme-toggle { top: 0.5rem; right: 0.5rem; }
+        }
     </style>
 </head>
-<body>
+<body data-theme="dark">
     <header>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+            <span class="icon-sun">☀️</span>
+            <span class="icon-moon">🌙</span>
+        </button>
         <h1>🛡️ AVD & Windows 365 Policy Compatibility</h1>
         <p>Review Group Policy and Intune settings known to cause issues with Azure Virtual Desktop and Windows 365 environments.</p>
     </header>
@@ -533,7 +664,7 @@
 
         <div class="controls">
             <div class="search-box">
-                <input type="text" id="search" placeholder="Search policies...">
+                <input type="text" id="search" placeholder="Search policies, registry keys...">
             </div>
             <div class="filter-pills">
                 <button class="pill active" data-filter="all">All</button>
@@ -560,9 +691,7 @@
             </div>
         </div>
 
-        <div class="policy-grid" id="policy-grid">
-            <!-- Cards inserted by JavaScript -->
-        </div>
+        <div class="policy-grid" id="policy-grid"></div>
     </div>
 
     <footer>
@@ -577,9 +706,7 @@
                 <h2 id="modal-title">Policy Name</h2>
                 <button class="modal-close" onclick="closeModal()">×</button>
             </div>
-            <div class="modal-body" id="modal-body">
-                <!-- Content inserted by JavaScript -->
-            </div>
+            <div class="modal-body" id="modal-body"></div>
         </div>
     </div>
 
@@ -597,7 +724,13 @@
                 impact: "Complete loss of remote desktop connectivity. Users will be unable to connect to their virtual desktops.",
                 recommendation: "Ensure this policy is set to 'Enabled' or 'Not Configured'. This is fundamental for any remote desktop solution to function.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Create or edit a GPO linked to the OU containing your AVD session hosts or Windows 365 Cloud PCs."
+                sourceDetail: "Create or edit a GPO linked to the OU containing your AVD session hosts or Windows 365 Cloud PCs.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "fDenyTSConnections",
+                    valueType: "REG_DWORD",
+                    valueData: "0 = Enabled (allow connections), 1 = Disabled (deny connections)"
+                }
             },
             {
                 id: 2,
@@ -611,7 +744,13 @@
                 impact: "Users may be disconnected unexpectedly, losing unsaved work. Frequent reconnections cause productivity loss.",
                 recommendation: "Set to 'Never' or a reasonable value (e.g., 8-24 hours) based on business requirements. Consider user workflow patterns.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Linked to session host OUs. Also configurable via AVD host pool properties."
+                sourceDetail: "Linked to session host OUs. Also configurable via AVD host pool properties.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "MaxDisconnectionTime",
+                    valueType: "REG_DWORD",
+                    valueData: "Milliseconds (0 = Never, 60000 = 1 minute, 3600000 = 1 hour)"
+                }
             },
             {
                 id: 3,
@@ -625,7 +764,13 @@
                 impact: "Authentication failures preventing connection. Users see credential prompts repeatedly or connection timeouts.",
                 recommendation: "Review NLA settings in context of your identity setup. For Azure AD-joined VMs, ensure proper Kerberos configuration.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Security-related setting that interacts with Azure AD and Active Directory authentication."
+                sourceDetail: "Security-related setting that interacts with Azure AD and Active Directory authentication.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "UserAuthentication",
+                    valueType: "REG_DWORD",
+                    valueData: "1 = Require NLA, 0 = Do not require NLA"
+                }
             },
             {
                 id: 4,
@@ -639,7 +784,13 @@
                 impact: "Connection failures through AVD gateway. Users cannot establish sessions even with valid credentials.",
                 recommendation: "Do not modify RDP transport protocols for AVD session hosts. Leave as 'Not Configured' or allow both UDP and TCP.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Applies to AVD session hosts. Windows 365 Cloud PCs use different connectivity methods."
+                sourceDetail: "Applies to AVD session hosts. Windows 365 Cloud PCs use different connectivity methods.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "SelectTransport",
+                    valueType: "REG_DWORD",
+                    valueData: "0 = UDP and TCP, 1 = TCP only, 2 = UDP only"
+                }
             },
             {
                 id: 5,
@@ -653,7 +804,13 @@
                 impact: "Users cannot copy/paste between local and remote sessions. Workflow disruption for many common tasks.",
                 recommendation: "Consider security requirements vs. user productivity. If needed, use Intune or AVD policies for granular control.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Can also be configured via Intune device configuration profiles or AVD host pool RDP properties."
+                sourceDetail: "Can also be configured via Intune device configuration profiles or AVD host pool RDP properties.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "fDisableClip",
+                    valueType: "REG_DWORD",
+                    valueData: "1 = Disable clipboard, 0 = Enable clipboard"
+                }
             },
             {
                 id: 6,
@@ -667,7 +824,13 @@
                 impact: "Users cannot access local files from remote session. May break workflows requiring local file access.",
                 recommendation: "Balance security needs with user requirements. Consider OneDrive or SharePoint as alternatives.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Security-sensitive setting. Often disabled in high-security environments."
+                sourceDetail: "Security-sensitive setting. Often disabled in high-security environments.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "fDisableCdm",
+                    valueType: "REG_DWORD",
+                    valueData: "1 = Disable drive redirection, 0 = Enable drive redirection"
+                }
             },
             {
                 id: 7,
@@ -681,7 +844,13 @@
                 impact: "Certificate validation failures. Users see security warnings or connections are blocked.",
                 recommendation: "Ensure proper certificate configuration or use default settings. For AVD, the gateway handles certificates.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Requires PKI infrastructure if custom certificates are used."
+                sourceDetail: "Requires PKI infrastructure if custom certificates are used.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "CertTemplateName",
+                    valueType: "REG_SZ",
+                    valueData: "Certificate template name string"
+                }
             },
             {
                 id: 8,
@@ -695,7 +864,13 @@
                 impact: "Connection failures with certain client versions or network configurations.",
                 recommendation: "Test thoroughly before enabling in production. Ensure all clients support secure RPC.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Impacts RDP protocol negotiation between clients and session hosts."
+                sourceDetail: "Impacts RDP protocol negotiation between clients and session hosts.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services",
+                    valueName: "fEncryptRPCTraffic",
+                    valueType: "REG_DWORD",
+                    valueData: "1 = Require secure RPC, 0 = Do not require"
+                }
             },
             {
                 id: 9,
@@ -709,7 +884,13 @@
                 impact: "Complete connectivity failure. No users can connect to virtual desktops.",
                 recommendation: "Ensure RDP (TCP 3389) is allowed for session hosts. AVD uses reverse connect so outbound rules are also important.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Windows Firewall with Advanced Security node. Check both domain and private profiles."
+                sourceDetail: "Windows Firewall with Advanced Security node. Check both domain and private profiles.",
+                registry: {
+                    key: "HKLM\\SYSTEM\\CurrentControlSet\\Services\\SharedAccess\\Parameters\\FirewallPolicy\\FirewallRules",
+                    valueName: "RemoteDesktop-UserMode-In-TCP",
+                    valueType: "REG_SZ",
+                    valueData: "Firewall rule definition string (Action=Allow for RDP access)"
+                }
             },
             {
                 id: 10,
@@ -723,7 +904,13 @@
                 impact: "Device redirection failures. Printers, USB devices, and other redirected devices stop working.",
                 recommendation: "Do not block RDP-related device IDs. Review device installation restrictions carefully.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Device installation restrictions that may inadvertently affect RDP functionality."
+                sourceDetail: "Device installation restrictions that may inadvertently affect RDP functionality.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeviceInstall\\Restrictions",
+                    valueName: "DenyDeviceIDs",
+                    valueType: "REG_MULTI_SZ",
+                    valueData: "List of blocked device IDs (avoid RDP-related IDs)"
+                }
             },
             {
                 id: 11,
@@ -737,7 +924,13 @@
                 impact: "Connection and registration failures. Session hosts may not register with AVD service.",
                 recommendation: "Ensure AVD and Windows 365 endpoints bypass proxy or are explicitly allowed. See Microsoft docs for required URLs.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "May also be configured via Intune, PAC files, or system-wide proxy settings."
+                sourceDetail: "May also be configured via Intune, PAC files, or system-wide proxy settings.",
+                registry: {
+                    key: "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+                    valueName: "ProxyServer / ProxyEnable / ProxyOverride",
+                    valueType: "REG_SZ / REG_DWORD",
+                    valueData: "Proxy server address, enable flag, and bypass list"
+                }
             },
             {
                 id: 12,
@@ -751,7 +944,13 @@
                 impact: "Search functionality unavailable. Start menu search, file search, and Outlook search affected.",
                 recommendation: "Keep Windows Search enabled for best user experience. Configure search indexing appropriately.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Impacts Windows Search service and indexing behavior."
+                sourceDetail: "Impacts Windows Search service and indexing behavior.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+                    valueName: "PreventIndexingLowDiskSpaceMB / AllowIndexingEncryptedStoresOrItems",
+                    valueType: "REG_DWORD",
+                    valueData: "Various search-related settings"
+                }
             },
             {
                 id: 13,
@@ -765,7 +964,13 @@
                 impact: "Unexpected session disconnections. VMs may become unresponsive.",
                 recommendation: "Disable sleep and hibernate on session hosts. Set 'Allow standby states' to Disabled.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Critical for persistent VMs. Pooled VMs typically restart anyway."
+                sourceDetail: "Critical for persistent VMs. Pooled VMs typically restart anyway.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Power\\PowerSettings\\abfc2519-3608-4c2a-94ea-171b0ed546ab",
+                    valueName: "ACSettingIndex / DCSettingIndex",
+                    valueType: "REG_DWORD",
+                    valueData: "0 = Disable sleep/standby"
+                }
             },
             {
                 id: 14,
@@ -779,7 +984,13 @@
                 impact: "BitLocker enrollment failures. Compliance policies may mark devices as non-compliant.",
                 recommendation: "Configure BitLocker to work without TPM or ensure vTPM is available. Use Intune encryption policies for W365.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Requires 'Allow BitLocker without a compatible TPM' if vTPM not available."
+                sourceDetail: "Requires 'Allow BitLocker without a compatible TPM' if vTPM not available.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\FVE",
+                    valueName: "UseAdvancedStartup / EnableBDEWithNoTPM",
+                    valueType: "REG_DWORD",
+                    valueData: "1 = Enable advanced startup, 1 = Allow BitLocker without TPM"
+                }
             },
             {
                 id: 15,
@@ -793,7 +1004,13 @@
                 impact: "Certificate-based authentication failures. Smart card and certificate logon may not work.",
                 recommendation: "Enable auto-enrollment if using certificate authentication. Ensure PKI infrastructure is accessible.",
                 source: "Group Policy Management Console (GPMC)",
-                sourceDetail: "Public Key Policies in Computer Configuration security settings."
+                sourceDetail: "Public Key Policies in Computer Configuration security settings.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Cryptography\\AutoEnrollment",
+                    valueName: "AEPolicy",
+                    valueType: "REG_DWORD",
+                    valueData: "7 = Enable auto-enrollment with renewal and update"
+                }
             },
             {
                 id: 16,
@@ -807,7 +1024,8 @@
                 impact: "Devices marked non-compliant, potentially blocking access via Conditional Access.",
                 recommendation: "Configure BitLocker properly before enabling this requirement. Use device configuration profiles first.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Endpoint Manager → Devices → Compliance policies. Creates compliance state for Conditional Access."
+                sourceDetail: "Endpoint Manager → Devices → Compliance policies. Creates compliance state for Conditional Access.",
+                registry: null
             },
             {
                 id: 17,
@@ -821,7 +1039,13 @@
                 impact: "Authentication issues, enrollment failures. Users may be unable to set up WHfB on pooled desktops.",
                 recommendation: "Test WHfB compatibility with your AVD deployment. Consider excluding AVD devices from WHfB policies.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Windows enrollment settings. Also configurable via device configuration profiles."
+                sourceDetail: "Windows enrollment settings. Also configurable via device configuration profiles.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\PassportForWork",
+                    valueName: "Enabled / RequireSecurityDevice",
+                    valueType: "REG_DWORD",
+                    valueData: "Intune deploys these values via MDM"
+                }
             },
             {
                 id: 18,
@@ -835,7 +1059,13 @@
                 impact: "Feature may not function correctly. Can cause browser crashes or performance issues.",
                 recommendation: "Do not deploy Application Guard to AVD/W365 devices. Use other browser security controls instead.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Endpoint security → Attack surface reduction policies."
+                sourceDetail: "Endpoint security → Attack surface reduction policies.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\AppHVSI",
+                    valueName: "AllowAppHVSI_ProviderSet",
+                    valueType: "REG_DWORD",
+                    valueData: "0 = Disabled, 1 = Enabled for Edge, 2 = Enabled for Office"
+                }
             },
             {
                 id: 19,
@@ -849,7 +1079,8 @@
                 impact: "Resource access failures. Apps may not connect to cloud services.",
                 recommendation: "Include all necessary cloud endpoints in network boundaries. Review Windows Information Protection implications.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Device configuration profiles. Defines trusted network locations."
+                sourceDetail: "Device configuration profiles. Defines trusted network locations.",
+                registry: null
             },
             {
                 id: 20,
@@ -863,7 +1094,13 @@
                 impact: "Connectivity issues, performance degradation. RDP traffic may be forced through VPN unnecessarily.",
                 recommendation: "Configure split tunneling to exclude AVD/W365 traffic. Use Azure Private Link for secure connectivity instead.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "VPN configuration profiles. Consider impact on all cloud service connectivity."
+                sourceDetail: "VPN configuration profiles. Consider impact on all cloud service connectivity.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\VPNv2",
+                    valueName: "[ProfileName]/*",
+                    valueType: "Various",
+                    valueData: "VPN profile settings deployed via Intune MDM"
+                }
             },
             {
                 id: 21,
@@ -877,7 +1114,13 @@
                 impact: "Profile corruption, slow logons (5+ minutes), application crashes, data loss. Critical for FSLogix deployments.",
                 recommendation: "Add FSLogix exclusions: %ProgramFiles%\\FSLogix\\Apps\\*, %TEMP%\\*.VHD, %TEMP%\\*.VHDX, Profile container paths.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Endpoint security → Antivirus policies. Also configurable via Defender for Endpoint security baselines."
+                sourceDetail: "Endpoint security → Antivirus policies. Also configurable via Defender for Endpoint security baselines.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths",
+                    valueName: "[Path]",
+                    valueType: "REG_DWORD",
+                    valueData: "0 = Path excluded from scanning"
+                }
             },
             {
                 id: 22,
@@ -891,7 +1134,13 @@
                 impact: "Cannot capture screenshots for support tickets. Training and documentation creation affected.",
                 recommendation: "Consider impact on support workflows before enabling. May be required for compliance in some industries.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Device restrictions profile. Part of device configuration policies."
+                sourceDetail: "Device restrictions profile. Part of device configuration policies.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+                    valueName: "AllowScreenRecorder",
+                    valueType: "REG_DWORD",
+                    valueData: "0 = Block, 1 = Allow"
+                }
             },
             {
                 id: 23,
@@ -905,7 +1154,8 @@
                 impact: "Users blocked from accessing resources. Chicken-and-egg scenario if compliance requires connection.",
                 recommendation: "Ensure compliance policies are tested and working before enforcing CA. Consider excluding initial setup scenarios.",
                 source: "Microsoft Entra Admin Center",
-                sourceDetail: "Conditional Access policies. Works with Intune device compliance signals."
+                sourceDetail: "Conditional Access policies. Works with Intune device compliance signals.",
+                registry: null
             },
             {
                 id: 24,
@@ -919,9 +1169,28 @@
                 impact: "Missing important platform updates. Security vulnerabilities may remain unpatched.",
                 recommendation: "Balance update deferral with need for platform updates. Consider separate rings for virtual desktops.",
                 source: "Microsoft Intune Admin Center",
-                sourceDetail: "Windows update management. Feature and quality update deferrals."
+                sourceDetail: "Windows update management. Feature and quality update deferrals.",
+                registry: {
+                    key: "HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\current\\device\\Update",
+                    valueName: "DeferFeatureUpdatesPeriodInDays / DeferQualityUpdatesPeriodInDays",
+                    valueType: "REG_DWORD",
+                    valueData: "Number of days to defer updates"
+                }
             }
         ];
+
+        // Theme toggle
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
 
         // Render all policy cards
         function renderPolicies(filteredPolicies = policies) {
@@ -932,9 +1201,6 @@
                 const card = document.createElement('div');
                 card.className = `policy-card ${policy.type}`;
                 card.dataset.id = policy.id;
-                card.dataset.type = policy.type;
-                card.dataset.severity = policy.severity;
-                card.dataset.affects = policy.affects.join(',');
                 card.onclick = () => openModal(policy);
 
                 const affectsTags = policy.affects.map(a => 
@@ -976,6 +1242,30 @@
 
             const severityText = policy.severity.charAt(0).toUpperCase() + policy.severity.slice(1);
             
+            let registrySection = '';
+            if (policy.registry) {
+                registrySection = `
+                    <div class="modal-section">
+                        <h3>Registry Location</h3>
+                        <div class="registry-box">
+                            <div class="registry-header">
+                                📁 Registry Key
+                            </div>
+                            <div class="registry-content">
+                                <div class="registry-key">${policy.registry.key}</div>
+                                <div class="registry-value">
+                                    <span class="reg-name">Value: ${policy.registry.valueName}</span>
+                                    <span class="reg-type">Type: ${policy.registry.valueType}</span>
+                                </div>
+                                <div class="registry-value">
+                                    <span class="reg-data">Data: ${policy.registry.valueData}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
             document.getElementById('modal-body').innerHTML = `
                 <div class="modal-section">
                     <h3>Source</h3>
@@ -994,6 +1284,8 @@
                     <h3>Policy Path</h3>
                     <div class="modal-path">${policy.path}</div>
                 </div>
+
+                ${registrySection}
 
                 <div class="modal-section">
                     <h3>Severity & Affected Platforms</h3>
@@ -1043,14 +1335,16 @@
             if (e.key === 'Escape') closeModal();
         });
 
-        // Search functionality
+        // Search functionality - now includes registry keys
         document.getElementById('search').addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase();
             const filtered = policies.filter(p => 
                 p.name.toLowerCase().includes(query) ||
                 p.description.toLowerCase().includes(query) ||
                 p.path.toLowerCase().includes(query) ||
-                p.category.toLowerCase().includes(query)
+                p.category.toLowerCase().includes(query) ||
+                (p.registry && p.registry.key.toLowerCase().includes(query)) ||
+                (p.registry && p.registry.valueName.toLowerCase().includes(query))
             );
             renderPolicies(filtered);
         });
